@@ -1,6 +1,10 @@
 # Archivio delle puntate YouTube mostrate nella pagina Live.
 # Si aggiorna da solo con i nuovi video. Per nascondere un video aggiungi:  nascosto: true
 video:
+- id: 7EZlw2YxJR8
+  titolo: Ospite Alex Djg - La  Musica dei Miei Amici - Maraman
+  data: '2026-11-30'
+  durata: null
 - id: NB_ZDYmbITY
   titolo: Ospite Vivian dei Da Blitz - La  Musica dei Miei Amici - Maraman
   data: '2026-11-25'
