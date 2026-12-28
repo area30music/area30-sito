@@ -1,6 +1,10 @@
 # Archivio delle puntate YouTube mostrate nella pagina Live.
 # Si aggiorna da solo con i nuovi video. Per nascondere un video aggiungi:  nascosto: true
 video:
+- id: vB4CgTdtrSU
+  titolo: Ospite Annalaura e Gianalberto Gastaldi - La  Musica dei Miei Amici - Maraman
+  data: '2026-12-27'
+  durata: null
 - id: 54KeR2NF2kM
   titolo: Speciale Natale - La  Musica dei Miei Amici - Maraman
   data: '2026-12-20'
