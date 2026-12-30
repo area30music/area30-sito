@@ -764,6 +764,10 @@ def build():
     render("404.html", "/404", "404.html", title="Pagina non trovata | AREA30",
            description="La pagina che cerchi non esiste.", no_sitemap=True, noindex_page=True)
 
+    # Indirizzo corto area30.it/quiz: porta al quiz da serata (repository area30-quiz). Non compare nel sito né su Google.
+    (OUT / "quiz").mkdir(exist_ok=True)
+    shutil.copyfile(TEMPLATES / "quiz.html", OUT / "quiz" / "index.html")
+
     # File per i motori di ricerca
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, lm, pr in pages:
