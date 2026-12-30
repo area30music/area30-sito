@@ -764,9 +764,16 @@ def build():
     render("404.html", "/404", "404.html", title="Pagina non trovata | AREA30",
            description="La pagina che cerchi non esiste.", no_sitemap=True, noindex_page=True)
 
-    # Indirizzo corto area30.it/quiz: porta al quiz da serata (repository area30-quiz). Non compare nel sito né su Google.
-    (OUT / "quiz").mkdir(exist_ok=True)
-    shutil.copyfile(TEMPLATES / "quiz.html", OUT / "quiz" / "index.html")
+    # Indirizzi corti del quiz da serata (repository area30-quiz): giocatori, regia, TV. Non compaiono nel sito né su Google.
+    corto = (TEMPLATES / "quiz.html").read_text("utf-8")
+    regia = ("scelta", "AREA30 Quiz, regia", "Scegli i giochi e comanda la partita.")
+    for qui, (dove, titolo, testo) in {"quiz": ("gioca", "AREA30 Quiz", "Apri, scrivi il tuo nome e gioca dal telefono."), "regia": regia, "quiz/regia": regia,
+                                      "tv": ("regia?tv", "AREA30 Quiz, TV", "Lo schermo di gioco per la TV.")}.items():
+        (OUT / qui).mkdir(parents=True, exist_ok=True)
+        pagina = corto
+        for segno, valore in (("@DOVE@", "https://quiz.info-area30.workers.dev/" + dove), ("@QUI@", qui), ("@TITOLO@", titolo), ("@TESTO@", testo)):
+            pagina = pagina.replace(segno, valore)
+        (OUT / qui / "index.html").write_text(pagina, "utf-8")
 
     # File per i motori di ricerca
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
