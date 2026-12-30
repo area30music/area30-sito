@@ -764,15 +764,18 @@ def build():
     render("404.html", "/404", "404.html", title="Pagina non trovata | AREA30",
            description="La pagina che cerchi non esiste.", no_sitemap=True, noindex_page=True)
 
-    # Indirizzi corti del quiz da serata (repository area30-quiz): giocatori, regia, TV. Non compaiono nel sito né su Google.
+    # Indirizzi corti del quiz da serata (repository area30-quiz): giocatori, regia, TV, e "gioco" per le partite tra amici senza regia. Non compaiono nel sito né su Google.
     corto = (TEMPLATES / "quiz.html").read_text("utf-8")
     regia = ("scelta", "AREA30 Quiz, regia", "Scegli i giochi e comanda la partita.")
     for qui, (dove, titolo, testo) in {"quiz": ("gioca", "AREA30 Quiz", "Apri, scrivi il tuo nome e gioca dal telefono."), "regia": regia, "quiz/regia": regia,
-                                      "tv": ("regia?tv", "AREA30 Quiz, TV", "Lo schermo di gioco per la TV.")}.items():
+                                      "tv": ("regia?tv", "AREA30 Quiz, TV", "Lo schermo di gioco per la TV."),
+                                      "gioco": ("https://sfida.info-area30.workers.dev/", "AREA30 Quiz tra amici", "Musica, film e cultura: ognuno risponde dal suo telefono.")}.items():
         (OUT / qui).mkdir(parents=True, exist_ok=True)
         pagina = corto
-        for segno, valore in (("@DOVE@", "https://quiz.info-area30.workers.dev/" + dove), ("@QUI@", qui), ("@TITOLO@", titolo), ("@TESTO@", testo)):
+        for segno, valore in (("@DOVE@", dove if dove.startswith("https:") else "https://quiz.info-area30.workers.dev/" + dove), ("@QUI@", qui), ("@TITOLO@", titolo), ("@TESTO@", testo)):
             pagina = pagina.replace(segno, valore)
+        if qui == "gioco":
+            pagina = pagina.replace("https://quiz.info-area30.", "https://sfida.info-area30.")  # nessun rimando alle altre pagine
         (OUT / qui / "index.html").write_text(pagina, "utf-8")
 
     # File per i motori di ricerca
