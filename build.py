@@ -764,11 +764,12 @@ def build():
     render("404.html", "/404", "404.html", title="Pagina non trovata | AREA30",
            description="La pagina che cerchi non esiste.", no_sitemap=True, noindex_page=True)
 
-    # Indirizzi corti del quiz da serata (repository area30-quiz): giocatori, regia, TV, e "gioco" per le partite tra amici senza regia. Non compaiono nel sito né su Google.
+    # Indirizzi corti del quiz da serata (repository area30-quiz): giocatori, regia, TV (che fa anche da regia), schermo (solo immagine, con la regia altrove) e "gioco" per le partite tra amici senza regia. Non compaiono nel sito né su Google.
     corto = (TEMPLATES / "quiz.html").read_text("utf-8")
     regia = ("scelta", "AREA30 Quiz, regia", "Scegli i giochi e comanda la partita.")
     for qui, (dove, titolo, testo) in {"quiz": ("gioca", "AREA30 Quiz", "Apri, scrivi il tuo nome e gioca dal telefono."), "regia": regia, "quiz/regia": regia,
                                       "tv": ("regia?tv", "AREA30 Quiz, TV", "Lo schermo di gioco per la TV."),
+                                      "schermo": ("tv", "AREA30 Quiz, schermo", "Lo schermo grande per seguire la partita."),
                                       "gioco": ("https://sfida.info-area30.workers.dev/", "AREA30 Quiz tra amici", "Musica, film e cultura: ognuno risponde dal suo telefono.")}.items():
         (OUT / qui).mkdir(parents=True, exist_ok=True)
         pagina = corto
